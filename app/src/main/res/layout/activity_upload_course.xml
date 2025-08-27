@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".activities.UploadCourseActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_50sdp"
+        android:background="@drawable/rounded_bottom"
+        android:paddingHorizontal="@dimen/_15sdp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIV"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:src="@drawable/ic_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/helvetica_neue_regular"
+            android:gravity="center"
+            android:text="Upload Course"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout4"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout2">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="@dimen/_15sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:text="Course Title"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <EditText
+                android:id="@+id/title_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/rounded_edittext_bordered"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:hint="Write title"
+                android:singleLine="true"
+                android:inputType="text"
+                android:imeOptions="actionNext"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Category"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <com.skydoves.powerspinner.PowerSpinnerView
+                android:id="@+id/category_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingVertical="@dimen/_11sdp"
+                android:background="@drawable/rounded_edittext_bordered"
+                android:gravity="center_vertical"
+                android:hint="Select"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp"
+                app:spinner_arrow_gravity="end"
+                app:spinner_divider_color="@color/border_color"
+                app:spinner_divider_show="true"
+                app:drawableTint="@color/gray_color_20"
+                app:spinner_item_array="@array/dummy_array"
+                app:spinner_popup_animation="dropdown"
+                app:spinner_popup_background="@color/white"
+                app:spinner_popup_elevation="@dimen/_10sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Duration"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <EditText
+                android:id="@+id/duration_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/rounded_edittext_bordered"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:hint="Put Duration"
+                android:singleLine="true"
+                android:inputType="number"
+                android:imeOptions="actionNext"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Price"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <EditText
+                android:id="@+id/price_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/rounded_edittext_bordered"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:hint="$00000"
+                android:singleLine="true"
+                android:inputType="number"
+                android:imeOptions="actionNext"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Description"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <EditText
+                android:id="@+id/description_et"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_110sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:gravity="start"
+                android:background="@drawable/rounded_edittext_bordered"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:hint="Write Description"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Upload Thumbnail"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <TextView
+                android:id="@+id/upload_image_iv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/rounded_upload"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:textColor="@color/black"
+                android:text="Tap to Upload"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_12sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+            <ImageView
+                android:id="@+id/image_iv"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:visibility="gone"
+                android:src="@drawable/place_holder"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:textColorHint="@color/gray_color_80" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/helvetica_neue_regular"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:text="Upload Video (Multiple)"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"/>
+
+            <TextView
+                android:id="@+id/upload_video_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/rounded_upload"
+                android:fontFamily="@font/helvetica_neue_light"
+                android:textColor="@color/black"
+                android:text="Tap to Upload"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_12sdp"
+                android:layout_marginBottom="@dimen/_20sdp"
+                android:textColorHint="@color/gray_color_80"
+                android:textSize="@dimen/_11sdp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/rounded_top"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:paddingVertical="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/white"
+            android:fontFamily="@font/helvetica_neue_regular"
+            android:paddingVertical="@dimen/_12sdp"
+            android:text="Save Course"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            app:cornerRadius="@dimen/_15sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
