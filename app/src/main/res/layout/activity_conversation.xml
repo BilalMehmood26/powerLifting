@@ -26,6 +26,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            android:id="@+id/title_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
@@ -38,9 +39,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/profileIV"
             android:layout_width="@dimen/_25sdp"
             android:layout_height="@dimen/_25sdp"
+            app:riv_corner_radius="@dimen/_20sdp"
+            android:scaleType="centerCrop"
             android:src="@drawable/dummy_profile"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -93,6 +97,7 @@
             android:inputType="text"
             android:paddingHorizontal="@dimen/_10sdp"
             android:singleLine="true"
+            android:textColor="@color/white"
             android:textColorHint="@color/hint_color"
             android:textSize="@dimen/_11sdp"
             app:layout_constraintBottom_toBottomOf="parent"

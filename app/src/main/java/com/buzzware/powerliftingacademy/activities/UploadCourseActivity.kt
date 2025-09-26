@@ -12,6 +12,7 @@ import com.bumptech.glide.Glide
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadCourseBinding
 import com.buzzware.powerliftingacademy.fragments.CourseContentFragment
 import com.buzzware.powerliftingacademy.model.WorkoutPlan
+import com.buzzware.powerliftingacademy.utils.UserSession
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
@@ -120,13 +121,15 @@ class UploadCourseActivity : AppCompatActivity() {
                         "price" to price,
                         "description" to description,
                         "category" to category,
+                        "userId" to UserSession.user.userId,
                         "thumbnail" to it.toString(),
                     )
                     Firebase.firestore.collection("courses").document(courseID).set(coursePlan)
                         .addOnSuccessListener {
                             episodeList.forEach { episode ->
                                 val episodeID = UUID.randomUUID().toString()
-                                val episodeStorage = FirebaseStorage.getInstance().reference.child("episodePlan/$episodeID.jpg")
+                                val episodeStorage =
+                                    FirebaseStorage.getInstance().reference.child("episodePlan/$episodeID.jpg")
                                 val uploadEpisode = episodeStorage.putFile(imageURI)
                                 uploadEpisode.addOnSuccessListener {
                                     episodeStorage.downloadUrl.addOnSuccessListener {
@@ -145,6 +148,7 @@ class UploadCourseActivity : AppCompatActivity() {
                                             .collection("Episode").document(episodeID)
                                             .set(episodePlan).addOnSuccessListener {
                                                 Log.d("Episode", "uploadCourse: $episode")
+                                                createCourseChat(courseID,title,UserSession.user.userId.toString())
                                                 binding.progressBar.visibility = View.GONE
                                             }.addOnFailureListener {
                                                 binding.progressBar.visibility = View.GONE
@@ -171,6 +175,25 @@ class UploadCourseActivity : AppCompatActivity() {
             Toast.makeText(this, "Please add image", Toast.LENGTH_SHORT).show()
         }
     }
+
+    private fun createCourseChat(courseId: String, courseName: String, creatorId: String) {
+        val chatData = hashMapOf(
+            "chatType" to "many",
+            "chatName" to courseName,
+            "participants" to hashMapOf(creatorId to true),
+            "lastMessage" to null
+        )
+
+        Firebase.firestore.collection("Chats").document(courseId)
+            .set(chatData)
+            .addOnSuccessListener {
+                Log.d("Chat", "Group chat created for course $courseName")
+            }
+            .addOnFailureListener {
+                Log.e("Chat", "Error creating chat: ${it.message}")
+            }
+    }
+
 
     private fun openGalleryOrFilePicker() {
         ImagePicker.with(this)

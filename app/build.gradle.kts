@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.firebase.storage)
     implementation(libs.firebase.messaging.ktx)
 
+    implementation("com.google.android.gms:play-services-auth:21.1.0")
     implementation("com.google.android.exoplayer:exoplayer:2.19.0")
 
     //Retrofit

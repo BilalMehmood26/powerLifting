@@ -13,13 +13,12 @@
         android:id="@+id/profileIV"
         android:layout_width="@dimen/_40sdp"
         android:layout_height="@dimen/_40sdp"
-        android:src="@drawable/dummy_profile"
+        android:src="@drawable/place_holder"
+        android:scaleType="centerCrop"
+        app:riv_corner_radius="@dimen/_20sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:riv_border_color="#E6E9F3"
-        app:riv_border_width="@dimen/_1sdp"
-        app:riv_corner_radius="@dimen/_50sdp" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -32,6 +31,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
+            android:id="@+id/name_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
@@ -41,6 +41,7 @@
             android:textSize="@dimen/_13sdp" />
 
         <TextView
+            android:id="@+id/date_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_light"

@@ -19,6 +19,7 @@ import kotlin.collections.ArrayList
 class CoursesAdapter(private val context: Context, private val list: ArrayList<WorkoutPlan>) :
     RecyclerView.Adapter<CoursesAdapter.ViewHolder>() {
 
+    private var filteredList: List<WorkoutPlan> = list
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -31,11 +32,11 @@ class CoursesAdapter(private val context: Context, private val list: ArrayList<W
     }
 
     override fun getItemCount(): Int {
-        return list.size
+        return filteredList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = list[position]
+        val item = filteredList[position]
 
         holder.binding.apply {
             titleTv.text = item.title
@@ -62,4 +63,15 @@ class CoursesAdapter(private val context: Context, private val list: ArrayList<W
     inner class ViewHolder(val binding: ItemDesignCoursesLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
 
+    fun filter(query: String) {
+        filteredList = if (query.isEmpty()) {
+            list
+        } else {
+            list.filter {
+                it.title!!.contains(query, ignoreCase = true) ||
+                        it!!.title!!.contains(query, ignoreCase = true)
+            }
+        }
+        notifyDataSetChanged()
+    }
 }

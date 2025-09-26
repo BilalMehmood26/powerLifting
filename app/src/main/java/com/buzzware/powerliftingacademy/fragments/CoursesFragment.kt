@@ -3,6 +3,8 @@ package com.buzzware.powerliftingacademy.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -27,6 +29,8 @@ class CoursesFragment : Fragment() {
         FragmentCoursesBinding.inflate(layoutInflater)
     }
 
+    private var myCoursesAdapter: CoursesAdapter? = null
+
     private val workoutPlanList: ArrayList<WorkoutPlan> = arrayListOf()
 
     override fun onCreateView(
@@ -41,9 +45,14 @@ class CoursesFragment : Fragment() {
     }
 
     private fun setAdapter() {
-
+        if(workoutPlanList.isNotEmpty()){
+            binding.placeHolderTv.visibility = View.GONE
+        }else{
+            binding.placeHolderTv.visibility = View.VISIBLE
+        }
         binding.itemRV.layoutManager = LinearLayoutManager(fragmentContext)
-        binding.itemRV.adapter = CoursesAdapter(fragmentContext,workoutPlanList)
+        myCoursesAdapter = CoursesAdapter(fragmentContext,workoutPlanList)
+        binding.itemRV.adapter = myCoursesAdapter
 
     }
 
@@ -62,7 +71,9 @@ class CoursesFragment : Fragment() {
                 workoutPlanList.clear()
                 value?.forEach {
                     val workout = it.toObject(WorkoutPlan::class.java)
-                    workoutPlanList.add(workout)
+                    if(UserSession.user.userId == workout.userId){
+                        workoutPlanList.add(workout)
+                    }
                 }
                 setAdapter()
                 binding.progressBar.visibility = View.GONE
@@ -74,6 +85,14 @@ class CoursesFragment : Fragment() {
         binding.notificationIV.setOnClickListener {
             startActivity(Intent(fragmentContext, NotificationActivity::class.java))
         }
+
+        binding.searchEt.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {}
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                myCoursesAdapter?.filter(s.toString())
+            }
+        })
 
         binding.uploadBtn.setOnClickListener {
             startActivity(Intent(fragmentContext, UploadCourseActivity::class.java))

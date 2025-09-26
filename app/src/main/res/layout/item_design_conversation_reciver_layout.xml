@@ -9,53 +9,66 @@
         android:id="@+id/roundedImageView"
         android:layout_width="@dimen/_20sdp"
         android:layout_height="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_15sdp"
         android:layout_marginStart="@dimen/_5sdp"
-        android:src="@drawable/dummy_profile"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/place_holder"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:riv_border_color="@color/border_color"
-        app:riv_border_width="@dimen/_1sdp"
-        app:riv_corner_radius="@dimen/_6sdp" />
+        app:riv_corner_radius="@dimen/_20sdp" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="0dp"
+        android:id="@+id/constraintLayout5"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:layout_marginEnd="@dimen/_50sdp"
         android:layout_marginStart="@dimen/_5sdp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:background="@drawable/rounded_edittext_bordered"
         app:layout_constraintStart_toEndOf="@+id/roundedImageView"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/contentTV"
+            android:id="@+id/name_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edittext_bordered"
+            android:layout_marginTop="@dimen/_2sdp"
             android:fontFamily="@font/helvetica_neue_medium"
             android:paddingHorizontal="@dimen/_15sdp"
-            android:paddingVertical="@dimen/_10sdp"
-            android:text="I'm looking for a home cleaner for my personal house"
-            android:textColor="@color/gray_color_100"
-            android:textSize="@dimen/_11sdp"
+            android:text="Name"
+            android:textColor="@color/main_blue"
+            android:textSize="@dimen/_10sdp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/timeTV"
-            android:layout_width="wrap_content"
+            android:id="@+id/contentTV"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
             android:fontFamily="@font/helvetica_neue_medium"
-            android:text="08:00 AM"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_10sdp"
-            app:layout_constraintStart_toStartOf="@+id/contentTV"
-            app:layout_constraintTop_toBottomOf="@+id/contentTV" />
+            android:paddingHorizontal="@dimen/_15sdp"
+            android:paddingBottom="@dimen/_5sdp"
+            android:text="I'm looking "
+            android:textColor="@color/gray_color_100"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/name_tv" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <TextView
+        android:id="@+id/timeTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/helvetica_neue_medium"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:text="08:00 AM"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_9sdp"
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout5"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout5" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

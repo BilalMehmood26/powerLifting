@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.adapters.DescriptionAdapter
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadServiceBinding
+import com.buzzware.powerliftingacademy.model.Service
 import com.buzzware.powerliftingacademy.model.ServiceDescription
 import com.buzzware.powerliftingacademy.utils.UserSession
 import com.google.firebase.Firebase
@@ -113,6 +114,17 @@ class UploadServiceActivity : AppCompatActivity() {
 
     }
 
+    private fun updateAdapter(){
+
+    }
+    private fun getService(serviceID:String){
+        Firebase.firestore.collection("services").document(serviceID).get().addOnSuccessListener {
+            if(it.exists()){
+                val service = it.toObject(Service::class.java)
+
+            }
+        }
+    }
 
     private fun uploadService(
         title: String,
