@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="Details"
+            android:text="@string/details"
             android:textColor="@color/white"
             android:textSize="@dimen/_14sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -106,7 +106,7 @@
                 android:fontFamily="@font/helvetica_neue_medium"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Session Overview"
+                android:text="@string/session_overview"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_15sdp" />
 
@@ -214,7 +214,7 @@
                 android:fontFamily="@font/helvetica_neue_medium"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Video"
+                android:text="@string/video"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_15sdp" />
 

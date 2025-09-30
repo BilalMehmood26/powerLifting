@@ -67,7 +67,7 @@ class ScheduleFragment : Fragment() {
         setMonthView()
     }
 
-    private fun setMonthView() {
+ /*   private fun setMonthView() {
         binding.monthYearTV.text = monthYearFromDate(selectedDate)
         val daysInMonth = daysInMonthArray(selectedDate)
         val cleanedList = daysInMonth.filter { it.isNotEmpty() }
@@ -93,6 +93,19 @@ class ScheduleFragment : Fragment() {
 
         val layoutManager =
             LinearLayoutManager(fragmentContext, LinearLayoutManager.HORIZONTAL, false)
+        binding.calendarRecyclerView.layoutManager = layoutManager
+        binding.calendarRecyclerView.adapter = calendarAdapter
+    }*/
+
+    private fun setMonthView() {
+        binding.monthYearTV.text = monthYearFromDate(selectedDate)
+        val daysInMonth = daysInMonthArray(selectedDate)
+        val calendarAdapter = CalendarAdapter(fragmentContext, daysInMonth,selectedDate){
+            Log.d("selectedDate", "setMonthView: $it")
+            binding.scheduleTv.text = "${getString(R.string.schedule_on)} ${formatMillisToCustomDate(it)}"
+            selectedDateData(it)
+        }
+        val layoutManager = GridLayoutManager(requireActivity(), 7)
         binding.calendarRecyclerView.layoutManager = layoutManager
         binding.calendarRecyclerView.adapter = calendarAdapter
     }
@@ -132,7 +145,7 @@ class ScheduleFragment : Fragment() {
     }
 
     private fun getTrainingSessions() {
-        val traineeIds: Set<String> = UserSession.user.allowedTrainees.keys
+        val traineeIds: Set<String> = UserSession.user.allowedServiceTrainees.keys
 
         Firebase.firestore.collection("TrainingSessions").addSnapshotListener { snapshot, error ->
 
@@ -160,7 +173,7 @@ class ScheduleFragment : Fragment() {
     private fun setListener() {
         binding.scheduleTv.text =
             "Schedule on ${formatMillisToCustomDate(System.currentTimeMillis())}"
-        binding.prevIV.setOnClickListener {
+      /*  binding.prevIV.setOnClickListener {
             val date = LocalDate.of(currentYear, currentMonth, 1).minusMonths(1)
             currentMonth = date.monthValue
             currentYear = date.year
@@ -171,6 +184,16 @@ class ScheduleFragment : Fragment() {
             val date = LocalDate.of(currentYear, currentMonth, 1).plusMonths(1)
             currentMonth = date.monthValue
             currentYear = date.year
+            setMonthView()
+        }*/
+
+        binding.prevIV.setOnClickListener {
+            selectedDate = selectedDate.minusMonths(1)
+            setMonthView()
+        }
+
+        binding.nextIV.setOnClickListener {
+            selectedDate = selectedDate.plusMonths(1)
             setMonthView()
         }
 

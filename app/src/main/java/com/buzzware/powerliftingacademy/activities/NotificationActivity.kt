@@ -10,7 +10,7 @@ import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.adapters.NotificationAdapter
 import com.buzzware.powerliftingacademy.databinding.ActivityNotificationBinding
 
-class NotificationActivity : AppCompatActivity() {
+class NotificationActivity : BaseActivity() {
 
     private val binding : ActivityNotificationBinding by lazy {
         ActivityNotificationBinding.inflate(layoutInflater)

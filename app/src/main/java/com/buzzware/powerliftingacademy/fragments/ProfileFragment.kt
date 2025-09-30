@@ -14,9 +14,11 @@ import androidx.appcompat.app.AlertDialog
 import com.bumptech.glide.Glide
 import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.activities.AccountActivity
+import com.buzzware.powerliftingacademy.activities.LanguageActivity
 import com.buzzware.powerliftingacademy.activities.NotificationActivity
 import com.buzzware.powerliftingacademy.activities.SignInActivity
 import com.buzzware.powerliftingacademy.databinding.FragmentProfileBinding
+import com.buzzware.powerliftingacademy.utils.FragmentListener
 import com.buzzware.powerliftingacademy.utils.UserSession
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
@@ -44,6 +46,18 @@ class ProfileFragment : Fragment() {
 
         binding.notificationtLL.setOnClickListener {
             startActivity(Intent(fragmentContext, NotificationActivity::class.java))
+        }
+
+        binding.languageLL.setOnClickListener {
+            startActivity(Intent(fragmentContext, LanguageActivity::class.java))
+        }
+
+        binding.serviceLL.setOnClickListener {
+            (activity as FragmentListener).loadFragment("services")
+        }
+
+        binding.courseLL.setOnClickListener {
+            (activity as FragmentListener).loadFragment("courses")
         }
 
         binding.apply {

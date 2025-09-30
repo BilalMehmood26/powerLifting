@@ -17,7 +17,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 
-class StartUpActivity : AppCompatActivity() {
+class StartUpActivity : BaseActivity() {
 
     private val binding : ActivityStartUpBinding by lazy {
         ActivityStartUpBinding.inflate(layoutInflater)

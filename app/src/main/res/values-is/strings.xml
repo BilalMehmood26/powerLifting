@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Powerlifting Academy</string>
+    <string name="don_t_have_an_account_register">Áttu ekki aðgang? <u>Nýskrá</u></string>
+    <string name="already_have_an_account_log_in">Ertu þegar með aðgang? <font color="#002085"><u>Skrá inn</u></font></string>
+    <string name="hello_blank_fragment">Halló tómt brot</string>
+    <string name="no_message">Engin skilaboð</string>
+    <string name="account">Aðgangur</string>
+    <string name="personal_information">Persónuupplýsingar</string>
+    <string name="first_name">Fornafn</string>
+    <string name="last_name">Eftirnafn</string>
+    <string name="email">Netfang</string>
+    <string name="phone">Sími</string>
+    <string name="password">Lykilorð</string>
+    <string name="save_information">Vista upplýsingar</string>
+    <string name="type_your_message">Skrifaðu skilaboðin þín</string>
+    <string name="details">Upplýsingar</string>
+    <string name="session_overview">Yfirlit yfir lotu</string>
+    <string name="video">Myndband</string>
+    <string name="edit_service">Breyta þjónustu</string>
+    <string name="service_title">Titill þjónustu</string>
+    <string name="write_title">Skrifaðu titil</string>
+    <string name="category">Flokkur</string>
+    <string name="subscription_plan">Áskriftaráætlun</string>
+    <string name="price">Verð</string>
+    <string name="description">Lýsing</string>
+    <string name="enter_here">Sláðu inn hér</string>
+    <string name="save_service">Vista þjónustu</string>
+    <string name="episode_details">Upplýsingar um þátt</string>
+    <string name="total_time">Heildartími: </string>
+    <string name="estimated_burn">Áætlað brennsla: </string>
+    <string name="sets">Umferðir: </string>
+    <string name="reps">Endurtekningar: </string>
+    <string name="notifications">Tilkynningar</string>
+    <string name="login">Innskrá</string>
+    <string name="login_screen_description">Sláðu inn netfang og lykilorð til að skrá þig inn\ní aðganginn þinn</string>
+    <string name="email_address">Netfang *</string>
+    <string name="password_with_estaric">Lykilorð *</string>
+    <string name="forget_password">Gleymdirðu lykilorði</string>
+    <string name="sign_in">Skrá inn</string>
+    <string name="register">Nýskrá</string>
+    <string name="regsteration_description">Sláðu inn upplýsingarnar hér að neðan til að búa til\nAðgang</string>
+    <string name="first_name_with_estaric">Fornafn *</string>
+    <string name="last_name_with_estaric">Eftirnafn *</string>
+    <string name="email_address_with_estaric">Netfang *</string>
+    <string name="phone_number_with_estaric">Símanúmer *</string>
+    <string name="sign_up">Nýskrá</string>
+    <string name="upload_course">Hlaða upp námskeiði</string>
+    <string name="course_title">Titill námskeiðs</string>
+    <string name="duration">Tímalengd</string>
+    <string name="enter_days">Sláðu inn daga</string>
+    <string name="write_description">Skrifaðu lýsingu</string>
+    <string name="upload_thumbnail">Hlaða upp smámynd</string>
+    <string name="tap_to_upload">Ýttu til að hlaða upp</string>
+    <string name="upload_video_multiple">Hlaða upp myndböndum (mörg)</string>
+    <string name="save_course">Vista námskeið</string>
+    <string name="chats">Spjall</string>
+    <string name="personal">Persónulegt</string>
+    <string name="groups">Hópar</string>
+    <string name="episodes">Þættir</string>
+    <string name="upload_episodes">Hlaða upp þáttum</string>
+    <string name="episode_title">Titill þáttar</string>
+    <string name="estimated_calories_burn">Áætlaðar brenndar hitaeiningar</string>
+    <string name="total_days">Heildarfjöldi daga</string>
+    <string name="total_sets">Heildarfjöldi umferða</string>
+    <string name="total_reps">Heildarfjöldi endurtekninga</string>
+    <string name="upload_video">Hlaða upp myndbandi</string>
+    <string name="my_courses">Námskeiðin mín</string>
+    <string name="search_course_by_name">Leita að námskeiði eftir nafni</string>
+    <string name="no_course_found">Ekkert námskeið fannst</string>
+    <string name="welcome_to">Velkomin í</string>
+    <string name="schedule_on">Áætlað á</string>
+    <string name="no_training_session_found">Engin æfing fannst</string>
+    <string name="profile">Prófíll</string>
+    <string name="delete_account">Eyða aðgangi</string>
+    <string name="log_out">Skrá út</string>
+    <string name="schedule">Áætlun</string>
+    <string name="my_services">Þjónusturnar mínar</string>
+    <string name="search_service_by_name">Leita að þjónustu eftir nafni</string>
+    <string name="no_service_found">Engin þjónusta fannst</string>
+    <string name="upload_new_service">Hlaða upp nýrri þjónustu</string>
+    <string name="members_in_group">Meðlimir í hópi</string>
+    <string name="send">Senda</string>
+    <string name="language">Tungumál</string>
+
+    <string-array name="dummy_array">
+        <item>Grunnur</item>
+        <item>Millistig</item>
+        <item>Sérfræðingur</item>
+    </string-array>
+
+    <string-array name="category_array">
+        <item>Byrjandi</item>
+        <item>Millistig</item>
+        <item>Sérfræðingur</item>
+    </string-array>
+
+    <string-array name="subscription_array">
+        <item>Mánaðarlega</item>
+        <item>Árlega</item>
+    </string-array>
+</resources>

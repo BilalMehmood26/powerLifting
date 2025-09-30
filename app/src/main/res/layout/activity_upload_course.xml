@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="Upload Course"
+            android:text="@string/upload_course"
             android:textColor="@color/white"
             android:textSize="@dimen/_14sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -58,7 +58,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_15sdp"
-                android:text="Course Title"
+                android:text="@string/course_title"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -69,7 +69,7 @@
                 android:layout_marginTop="@dimen/_2sdp"
                 android:background="@drawable/rounded_edittext_bordered"
                 android:fontFamily="@font/helvetica_neue_light"
-                android:hint="Enter title"
+                android:hint="@string/enter_here"
                 android:singleLine="true"
                 android:inputType="text"
                 android:imeOptions="actionNext"
@@ -84,7 +84,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Category"
+                android:text="@string/category"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -117,7 +117,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Duration"
+                android:text="@string/duration"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -128,7 +128,7 @@
                 android:layout_marginTop="@dimen/_2sdp"
                 android:background="@drawable/rounded_edittext_bordered"
                 android:fontFamily="@font/helvetica_neue_light"
-                android:hint="Enter Days"
+                android:hint="@string/enter_days"
                 android:singleLine="true"
                 android:inputType="number"
                 android:imeOptions="actionNext"
@@ -143,7 +143,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Price"
+                android:text="@string/price"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -169,7 +169,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Description"
+                android:text="@string/description"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -181,7 +181,7 @@
                 android:gravity="start"
                 android:background="@drawable/rounded_edittext_bordered"
                 android:fontFamily="@font/helvetica_neue_light"
-                android:hint="Write Description"
+                android:hint="@string/write_description"
                 android:paddingHorizontal="@dimen/_15sdp"
                 android:paddingVertical="@dimen/_12sdp"
                 android:textColorHint="@color/gray_color_80"
@@ -193,7 +193,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="Upload Thumbnail"
+                android:text="@string/upload_thumbnail"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -205,7 +205,7 @@
                 android:background="@drawable/rounded_upload"
                 android:fontFamily="@font/helvetica_neue_light"
                 android:textColor="@color/black"
-                android:text="Tap to Upload"
+                android:text="@string/tap_to_upload"
                 android:gravity="center"
                 android:paddingVertical="@dimen/_12sdp"
                 android:layout_marginBottom="@dimen/_10sdp"
@@ -228,7 +228,7 @@
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:text="Upload Video (Multiple)"
+                android:text="@string/upload_video_multiple"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp"/>
 
@@ -240,7 +240,7 @@
                 android:background="@drawable/rounded_upload"
                 android:fontFamily="@font/helvetica_neue_light"
                 android:textColor="@color/black"
-                android:text="Tap to Upload"
+                android:text="@string/tap_to_upload"
                 android:gravity="center"
                 android:paddingVertical="@dimen/_12sdp"
                 android:layout_marginBottom="@dimen/_20sdp"
@@ -267,7 +267,7 @@
             android:backgroundTint="@color/white"
             android:fontFamily="@font/helvetica_neue_regular"
             android:paddingVertical="@dimen/_12sdp"
-            android:text="Save Course"
+            android:text="@string/save_course"
             android:textColor="@color/black"
             android:textSize="@dimen/_13sdp"
             app:cornerRadius="@dimen/_15sdp"

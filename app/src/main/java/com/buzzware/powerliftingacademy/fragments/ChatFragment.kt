@@ -72,6 +72,7 @@ class ChatFragment : Fragment() {
                             Log.d("LOGEER", "getChatData: many $model")
                             if (model.ownerId == UserSession.user.userId) {
                                 chatList.add(model)
+                                Log.d("LOGEER", "list $chatList")
                                 setAdapter()
                             }
                         }

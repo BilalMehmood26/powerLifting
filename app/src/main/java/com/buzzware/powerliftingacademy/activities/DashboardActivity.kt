@@ -20,10 +20,12 @@ import com.buzzware.powerliftingacademy.fragments.HomeFragment
 import com.buzzware.powerliftingacademy.fragments.ProfileFragment
 import com.buzzware.powerliftingacademy.fragments.ScheduleFragment
 import com.buzzware.powerliftingacademy.fragments.ServicesFragment
+import com.buzzware.powerliftingacademy.utils.FragmentListener
 
-class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickListener {
+class DashboardActivity : BaseActivity(), HomeFragment.OnFragmentItemClickListener,
+    FragmentListener {
 
-    private val binding : ActivityDashboardBinding by lazy {
+    private val binding: ActivityDashboardBinding by lazy {
         ActivityDashboardBinding.inflate(layoutInflater)
     }
 
@@ -35,16 +37,22 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
         homeLayout()
         setListener()
 
+        supportFragmentManager.addOnBackStackChangedListener {
+            val currentFragment = supportFragmentManager.findFragmentById(binding.container.id)
+
+            if (currentFragment is ServicesFragment || currentFragment is CoursesFragment) {
+                binding.bottomNavigation.visibility = View.GONE
+            } else {
+                binding.bottomNavigation.visibility = View.VISIBLE
+            }
+        }
+
     }
 
     @SuppressLint("NewApi")
     private fun setListener() {
 
         binding.homeLL.setOnClickListener { homeLayout() }
-
-        binding.courseLL.setOnClickListener { courseLayout() }
-
-        binding.serviceLL.setOnClickListener { serviceLayout() }
 
         binding.programLL.setOnClickListener { programLayout() }
 
@@ -53,11 +61,10 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
         binding.profileLL.setOnClickListener { profileLayout() }
 
 
-
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun homeLayout(){
+    private fun homeLayout() {
         binding.homeBar.visibility = View.VISIBLE
         binding.serviceBar.visibility = View.INVISIBLE
         binding.siteBar.visibility = View.INVISIBLE
@@ -76,7 +83,7 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
 
     }
 
-    private fun courseLayout(){
+    private fun courseLayout() {
         binding.homeBar.visibility = View.INVISIBLE
         binding.serviceBar.visibility = View.VISIBLE
         binding.siteBar.visibility = View.INVISIBLE
@@ -95,7 +102,7 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
 
     }
 
-    private fun serviceLayout(){
+    private fun serviceLayout() {
         binding.homeBar.visibility = View.INVISIBLE
         binding.serviceBar.visibility = View.INVISIBLE
         binding.siteBar.visibility = View.VISIBLE
@@ -115,7 +122,7 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun programLayout(){
+    private fun programLayout() {
         binding.homeBar.visibility = View.INVISIBLE
         binding.serviceBar.visibility = View.INVISIBLE
         binding.siteBar.visibility = View.INVISIBLE
@@ -134,7 +141,7 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
 
     }
 
-    private fun chatLayout(){
+    private fun chatLayout() {
         binding.homeBar.visibility = View.INVISIBLE
         binding.serviceBar.visibility = View.INVISIBLE
         binding.siteBar.visibility = View.INVISIBLE
@@ -153,7 +160,7 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
 
     }
 
-    private fun profileLayout(){
+    private fun profileLayout() {
         binding.homeBar.visibility = View.INVISIBLE
         binding.serviceBar.visibility = View.INVISIBLE
         binding.siteBar.visibility = View.INVISIBLE
@@ -173,15 +180,22 @@ class DashboardActivity : AppCompatActivity(), HomeFragment.OnFragmentItemClickL
     }
 
 
-
     private fun loadFragment(fragment: Fragment) {
         val transaction: FragmentTransaction = supportFragmentManager.beginTransaction()
         transaction.replace(binding.container.id, fragment)
+        transaction.addToBackStack(null)
         transaction.commit()
     }
 
     override fun onFragmentProfileClicked(message: String) {
         profileLayout()
+    }
+
+    override fun loadFragment(value: String) {
+        when (value) {
+            "services" -> loadFragment(ServicesFragment())
+            "courses" -> loadFragment(CoursesFragment())
+        }
     }
 
 }

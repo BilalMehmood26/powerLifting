@@ -21,7 +21,7 @@ import com.google.android.exoplayer2.MediaItem
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 
-class CourseDetailActivity : AppCompatActivity() {
+class CourseDetailActivity : BaseActivity() {
 
     private val binding: ActivityCourseDetailBinding by lazy {
         ActivityCourseDetailBinding.inflate(layoutInflater)

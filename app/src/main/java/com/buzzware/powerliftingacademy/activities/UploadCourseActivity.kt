@@ -19,7 +19,7 @@ import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.FirebaseStorage
 import java.util.UUID
 
-class UploadCourseActivity : AppCompatActivity() {
+class UploadCourseActivity : BaseActivity() {
 
     private val binding: ActivityUploadCourseBinding by lazy {
         ActivityUploadCourseBinding.inflate(layoutInflater)
@@ -180,6 +180,7 @@ class UploadCourseActivity : AppCompatActivity() {
         val chatData = hashMapOf(
             "chatType" to "many",
             "chatName" to courseName,
+            "ownerId" to creatorId,
             "participants" to hashMapOf(creatorId to true),
             "lastMessage" to null
         )

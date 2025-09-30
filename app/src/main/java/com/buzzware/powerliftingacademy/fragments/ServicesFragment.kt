@@ -54,7 +54,6 @@ class ServicesFragment : Fragment() {
                 return@addSnapshotListener
             }
 
-
             serviceList.clear()
             value?.forEach {
                 val service = it.toObject(Service::class.java)
@@ -71,7 +70,6 @@ class ServicesFragment : Fragment() {
         binding.notificationIV.setOnClickListener {
             startActivity(Intent(fragmentContext, NotificationActivity::class.java))
         }
-
 
         binding.uploadBtn.setOnClickListener {
             startActivity(Intent(fragmentContext, UploadServiceActivity::class.java))
@@ -96,7 +94,6 @@ class ServicesFragment : Fragment() {
         myServicesAdapter = ServicesAdapter(fragmentContext, serviceList)
         binding.itemRV.adapter = myServicesAdapter
     }
-
 
     private lateinit var fragmentContext : Context
     override fun onAttach(context: Context) {

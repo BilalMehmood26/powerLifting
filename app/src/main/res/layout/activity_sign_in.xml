@@ -33,7 +33,7 @@
             android:layout_marginBottom="@dimen/_5sdp"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="Login"
+            android:text="@string/login"
             android:textColor="@color/white"
             android:textSize="@dimen/_19sdp" />
 
@@ -44,7 +44,7 @@
             android:fontFamily="@font/helvetica_neue_light"
             android:gravity="center"
             android:lineSpacingExtra="@dimen/_7sdp"
-            android:text="Enter your Email and Password to login to\nYour Account"
+            android:text="@string/login_screen_description"
             android:textColor="@color/white"
             android:textSize="@dimen/_11sdp" />
 
@@ -55,7 +55,7 @@
             android:layout_marginBottom="@dimen/_10sdp"
             android:background="@drawable/rounded_edittext_transparent"
             android:fontFamily="@font/helvetica_neue_light"
-            android:hint="Email address *"
+            android:hint="@string/email_address"
             android:singleLine="true"
             android:textColor="@color/white"
             android:imeOptions="actionNext"
@@ -72,7 +72,7 @@
             android:layout_marginBottom="@dimen/_5sdp"
             android:background="@drawable/rounded_edittext_transparent"
             android:fontFamily="@font/helvetica_neue_light"
-            android:hint="Password *"
+            android:hint="@string/password_with_estaric"
             android:inputType="textPassword"
             android:textColor="@color/white"
             android:singleLine="true"
@@ -89,7 +89,7 @@
             android:layout_gravity="end"
             android:layout_marginBottom="@dimen/_10sdp"
             android:fontFamily="@font/helvetica_neue_light"
-            android:text="Forget Password"
+            android:text="@string/forget_password"
             android:textColor="@color/white"
             android:textSize="@dimen/_11sdp" />
 
@@ -101,7 +101,7 @@
             android:backgroundTint="@color/white"
             android:fontFamily="@font/helvetica_neue_medium"
             android:paddingVertical="@dimen/_12sdp"
-            android:text="Sign In"
+            android:text="@string/sign_in"
             android:textColor="@color/black"
             android:textSize="@dimen/_13sdp"
             app:cornerRadius="@dimen/_15sdp"

@@ -20,7 +20,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.FirebaseStorage
 
-class AccountActivity : AppCompatActivity() {
+class AccountActivity : BaseActivity() {
 
     private val binding: ActivityAccountBinding by lazy {
         ActivityAccountBinding.inflate(layoutInflater)

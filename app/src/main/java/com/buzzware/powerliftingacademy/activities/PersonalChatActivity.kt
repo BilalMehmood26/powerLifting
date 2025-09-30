@@ -22,7 +22,7 @@ import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import java.util.UUID
 
-class PersonalChatActivity : AppCompatActivity() {
+class PersonalChatActivity : BaseActivity() {
 
     private val binding: ActivityPersonalChatBinding by lazy {
         ActivityPersonalChatBinding.inflate(layoutInflater)

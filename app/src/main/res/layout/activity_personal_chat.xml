@@ -93,7 +93,7 @@
             android:layout_marginEnd="@dimen/_10sdp"
             android:background="@drawable/rounded_edittext_chat"
             android:fontFamily="@font/helvetica_neue_light"
-            android:hint="Type your message"
+            android:hint="@string/type_your_message"
             android:imeOptions="actionDone"
             android:inputType="text"
             android:paddingHorizontal="@dimen/_10sdp"

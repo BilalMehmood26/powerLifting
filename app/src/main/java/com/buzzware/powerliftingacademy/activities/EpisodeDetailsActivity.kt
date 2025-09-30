@@ -13,7 +13,7 @@ import com.buzzware.powerliftingacademy.model.WorkoutPlan
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 
-class EpisodeDetailsActivity : AppCompatActivity() {
+class EpisodeDetailsActivity : BaseActivity() {
 
     private val binding : ActivityEpisodeDetailsBinding by lazy {
         ActivityEpisodeDetailsBinding.inflate(layoutInflater)
@@ -29,10 +29,10 @@ class EpisodeDetailsActivity : AppCompatActivity() {
             val episode = intent.getParcelableExtra<WorkoutPlan.SubWorkOutPlan>("item")
             episode?.let {
                 daysTv.text = "${it.time} Days"
-                timeTv.text = "Total Time: ${it.time}"
-                caloryBurnTv.text = "Estimated Burn: ${it.caloriesBurn} kcal"
+                timeTv.text = "${getString(R.string.total_time)} ${it.time}"
+                caloryBurnTv.text = "${getString(R.string.estimated_burn)} ${it.caloriesBurn} kcal"
                 titleTv.text = it.title
-                setsTv.text =  "Sets: ${it.sets}\t\t\tReps: ${it.reps}"
+                setsTv.text =  "${getString(R.string.sets)} ${it.sets}\t\t\t${getString(R.string.reps)} ${it.reps}"
                 initializePlayer(it.videoUri!!)
             }
         }

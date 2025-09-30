@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.activities.ConversationActivity
 import com.buzzware.powerliftingacademy.databinding.ItemDesignChatLayoutBinding
 import com.buzzware.powerliftingacademy.databinding.ItemDesignCoursesLayoutBinding
@@ -51,7 +52,7 @@ class ChatAdapter(private val context: Context, private val list: List<ChatsMode
 
                 chatTitleTv.text = item.chatName
                 val totalSize = item.participants.size
-                totalMembersTv.text = "$totalSize member in Group"
+                totalMembersTv.text = "$totalSize ${context.getString(R.string.members_in_group)}"
             }
             root.setOnClickListener {
                 val intent = Intent(context, ConversationActivity::class.java)

@@ -21,7 +21,7 @@ import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.FirebaseStorage
 import java.util.UUID
 
-class UploadServiceActivity : AppCompatActivity() {
+class UploadServiceActivity : BaseActivity() {
 
     private val binding: ActivityUploadServiceBinding by lazy {
         ActivityUploadServiceBinding.inflate(layoutInflater)

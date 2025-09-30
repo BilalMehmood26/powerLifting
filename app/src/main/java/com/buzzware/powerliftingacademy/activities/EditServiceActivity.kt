@@ -20,7 +20,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 import java.util.UUID
 
-class EditServiceActivity : AppCompatActivity() {
+class EditServiceActivity : BaseActivity() {
 
     private val binding: ActivityEditServiceBinding by lazy {
         ActivityEditServiceBinding.inflate(layoutInflater)

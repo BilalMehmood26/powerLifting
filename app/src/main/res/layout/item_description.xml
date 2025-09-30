@@ -14,7 +14,7 @@
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:fontFamily="@font/helvetica_neue_light"
-        android:hint="Write title"
+        android:hint="@string/enter_here"
         android:inputType="text"
         android:paddingStart="@dimen/_12sdp"
         android:textColorHint="@color/black"

@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="Notifications"
+            android:text="@string/notifications"
             android:textColor="@color/white"
             android:textSize="@dimen/_14sdp"
             app:layout_constraintBottom_toBottomOf="parent"

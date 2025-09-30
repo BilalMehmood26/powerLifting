@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="Edit Service"
+            android:text="@string/edit_service"
             android:textColor="@color/white"
             android:textSize="@dimen/_14sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -60,7 +60,7 @@
                 android:layout_marginTop="@dimen/_15sdp"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="Service Title"
+                android:text="@string/service_title"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp" />
 
@@ -71,7 +71,7 @@
                 android:layout_marginTop="@dimen/_2sdp"
                 android:background="@drawable/rounded_edittext_bordered"
                 android:fontFamily="@font/helvetica_neue_light"
-                android:hint="Write title"
+                android:hint="@string/write_title"
                 android:imeOptions="actionNext"
                 android:paddingHorizontal="@dimen/_15sdp"
                 android:paddingVertical="@dimen/_12sdp"
@@ -85,7 +85,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="Category"
+                android:text="@string/category"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp" />
 
@@ -118,7 +118,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="Subcription Plan"
+                android:text="@string/subscription_plan"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp" />
 
@@ -151,7 +151,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="Price"
+                android:text="@string/price"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11sdp" />
 
@@ -181,7 +181,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/helvetica_neue_regular"
                     android:gravity="center_vertical"
-                    android:text="Description"
+                    android:text="@string/description"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_11sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -226,7 +226,7 @@
             android:backgroundTint="@color/white"
             android:fontFamily="@font/helvetica_neue_regular"
             android:paddingVertical="@dimen/_12sdp"
-            android:text="Save Service"
+            android:text="@string/save_service"
             android:textColor="@color/black"
             android:textSize="@dimen/_13sdp"
             app:cornerRadius="@dimen/_15sdp"

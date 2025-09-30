@@ -15,6 +15,7 @@ import androidx.annotation.RequiresApi
 import androidx.lifecycle.withStateAtLeast
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.activities.NotificationActivity
 import com.buzzware.powerliftingacademy.adapters.CalendarAdapter
@@ -74,7 +75,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun getTrainingSessions(){
-        val traineeIds: Set<String> = UserSession.user.allowedTrainees.keys
+        val traineeIds: Set<String> = UserSession.user.allowedServiceTrainees.keys
 
         Firebase.firestore.collection("TrainingSessions").addSnapshotListener { snapshot, error ->
 
@@ -124,7 +125,12 @@ class HomeFragment : Fragment() {
     private fun setListener() {
 
         binding.nameTv.text = UserSession.user.firstName
-        binding.scheduleTv.text = "Schedule on ${formatMillisToCustomDate(System.currentTimeMillis())}"
+        if(UserSession.user.image!!.isNotEmpty()){
+            Glide.with(fragmentContext).load(UserSession.user.image).into(binding.profileIV)
+        }else{
+            Glide.with(fragmentContext).load(R.drawable.place_holder).into(binding.profileIV)
+        }
+        binding.scheduleTv.text = "${getString(R.string.schedule_on)} ${formatMillisToCustomDate(System.currentTimeMillis())}"
         binding.prevIV.setOnClickListener {
             selectedDate = selectedDate.minusMonths(1)
             setMonthView()
@@ -155,7 +161,7 @@ class HomeFragment : Fragment() {
         val daysInMonth = daysInMonthArray(selectedDate)
         val calendarAdapter = CalendarAdapter(fragmentContext, daysInMonth,selectedDate){
             Log.d("selectedDate", "setMonthView: $it")
-            binding.scheduleTv.text = "Schedule on ${formatMillisToCustomDate(it)}"
+            binding.scheduleTv.text = "${getString(R.string.schedule_on)} ${formatMillisToCustomDate(it)}"
             selectedDateData(it)
         }
         val layoutManager = GridLayoutManager(requireActivity(), 7)

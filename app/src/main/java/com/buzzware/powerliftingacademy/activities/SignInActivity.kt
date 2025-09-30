@@ -32,7 +32,7 @@ import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.firestore
 import com.google.firebase.messaging.FirebaseMessaging
 
-class SignInActivity : AppCompatActivity() {
+class SignInActivity : BaseActivity() {
 
     private val binding: ActivitySignInBinding by lazy {
         ActivitySignInBinding.inflate(layoutInflater)
@@ -67,6 +67,8 @@ class SignInActivity : AppCompatActivity() {
 
 
         setListener()
+        locationUtility = LocationUtility(this@SignInActivity)
+
         if (ActivityCompat.checkSelfPermission(
                 this@SignInActivity,
                 Manifest.permission.ACCESS_FINE_LOCATION

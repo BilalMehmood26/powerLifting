@@ -19,5 +19,5 @@ data class User(
     var stripeaccount_id: String? = "",
     var subscription_id: String? = "",
     var isSubscribed : Boolean = false,
-    var allowedTrainees : HashMap<String,Boolean> = hashMapOf()
+    var allowedServiceTrainees : HashMap<String,Boolean> = hashMapOf()
 )

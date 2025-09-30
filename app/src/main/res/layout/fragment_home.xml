@@ -65,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/helvetica_neue_regular"
                     android:gravity="center"
-                    android:text="Welcome to"
+                    android:text="@string/welcome_to"
                     android:textColor="@color/off_white"
                     android:textSize="@dimen/_10sdp"
                     android:textStyle="italic" />
@@ -292,7 +292,7 @@
         android:id="@+id/place_holder_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="No training session found"
+        android:text="@string/no_training_session_found"
         android:textColor="@color/black"
         android:textSize="@dimen/_14sdp"
         android:textStyle="bold"
