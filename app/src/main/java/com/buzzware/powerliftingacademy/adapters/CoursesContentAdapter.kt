@@ -3,6 +3,9 @@ package com.buzzware.powerliftingacademy.adapters
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.media.MediaMetadataRetriever
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -46,8 +49,8 @@ class CoursesContentAdapter(
         holder.binding.apply {
 
             titleTv.text = item.title
-            durationTV.text = "- ${item.time} Min"
-            if (item.videoUri!!.isNotEmpty()) {
+
+            if (item.videoUri!!.toString().isNotEmpty()) {
                 Glide.with(context).load(item.videoUri).into(thumbnailIv)
             }
 
@@ -64,7 +67,7 @@ class CoursesContentAdapter(
 
             holder.binding.thumbnailIv.setOnClickListener {
                 val previousPosition = selectedPosition
-                selectedPosition = position
+                selectedPosition = holder.absoluteAdapterPosition
 
                 notifyItemChanged(previousPosition)
                 notifyItemChanged(selectedPosition)

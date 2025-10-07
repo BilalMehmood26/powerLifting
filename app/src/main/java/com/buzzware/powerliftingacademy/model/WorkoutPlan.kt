@@ -19,10 +19,12 @@ data class WorkoutPlan(
     @Parcelize
     data class SubWorkOutPlan(
         var title: String? = "",
-        var caloriesBurn: String? = "",
+        var aboutDescription: String? = "",
         var time: String? = "",
         var sets: String? = "",
         var reps: String? = "",
+        var length: String? = "",
+        var goals: String? = "",
         var thumbnailUri: String? = "",
         var videoUri: String? = "",
         var duration: Int? = 0,

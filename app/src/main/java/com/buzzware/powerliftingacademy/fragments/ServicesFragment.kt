@@ -90,6 +90,7 @@ class ServicesFragment : Fragment() {
         }else{
             binding.placeHolderTv.visibility = View.VISIBLE
         }
+
         binding.itemRV.layoutManager = LinearLayoutManager(fragmentContext)
         myServicesAdapter = ServicesAdapter(fragmentContext, serviceList)
         binding.itemRV.adapter = myServicesAdapter

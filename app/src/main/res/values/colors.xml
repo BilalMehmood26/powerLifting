@@ -11,5 +11,6 @@
     <color name="border_color">#E5E5E5</color>
     <color name="blue">#002085</color>
     <color name="grey">#606060</color>
+    <color name="red">#FF0000</color>
     <color name="gradient_2">#E6E9F3</color>
 </resources>

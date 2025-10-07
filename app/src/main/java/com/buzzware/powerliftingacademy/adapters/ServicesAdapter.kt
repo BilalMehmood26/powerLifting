@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.buzzware.powerliftingacademy.activities.EditServiceActivity
+import com.buzzware.powerliftingacademy.activities.ServiceDetailActivity
 import com.buzzware.powerliftingacademy.databinding.ItemDesignCoursesLayoutBinding
 import com.buzzware.powerliftingacademy.databinding.ItemDesignHomeLayoutBinding
 import com.buzzware.powerliftingacademy.databinding.ItemDesignServicesLayoutBinding
@@ -40,6 +41,12 @@ class ServicesAdapter(private val context: Context, private val list: ArrayList<
             priceTv.text = "$${item.price}"
             descriptionRv.layoutManager = LinearLayoutManager(context)
             descriptionRv.adapter = PlanDescriptionAdapter(context, item.description!!)
+
+            root.setOnClickListener {
+                val intent = Intent(context,ServiceDetailActivity::class.java)
+                intent.putExtra("service",item)
+                context.startActivity(intent)
+            }
 
             editIV.setOnClickListener {
                 val intent = Intent(context,EditServiceActivity::class.java)

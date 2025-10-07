@@ -1,24 +1,20 @@
 package com.buzzware.powerliftingacademy.activities
 
-import android.net.Uri
+import android.app.AlertDialog
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.adapters.DescriptionAdapter
+import com.buzzware.powerliftingacademy.adapters.ServiceWorkoutPlanAdapter
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadServiceBinding
-import com.buzzware.powerliftingacademy.model.Service
-import com.buzzware.powerliftingacademy.model.ServiceDescription
+import com.buzzware.powerliftingacademy.model.TrainingSession
 import com.buzzware.powerliftingacademy.utils.UserSession
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.FirebaseStorage
 import java.util.UUID
 
 class UploadServiceActivity : BaseActivity() {
@@ -33,11 +29,13 @@ class UploadServiceActivity : BaseActivity() {
     private lateinit var descriptionAdapter: DescriptionAdapter
     private var category = ""
     private var subscriptionPlan = ""
+    private var outerList : HashMap<String, Any> = hashMapOf()
+
+    private val workoutLengthList = ArrayList<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-
         setListener()
 
         descriptionList.add("")
@@ -73,12 +71,14 @@ class UploadServiceActivity : BaseActivity() {
             }
 
             saveBtn.setOnClickListener {
+
                 val title = titleTv.text.toString()
                 val price = priceTv.text.toString()
 
                 when {
                     title.isEmpty() -> titleTv.error = "require"
                     price.isEmpty() -> priceTv.error = "require"
+
                     descriptionList.isEmpty() -> Toast.makeText(
                         this@UploadServiceActivity,
                         "Please add description",
@@ -103,7 +103,8 @@ class UploadServiceActivity : BaseActivity() {
                             price,
                             category,
                             subscriptionPlan,
-                            descriptionList
+                            descriptionList,
+                            outerList
                         )
                     }
 
@@ -114,16 +115,13 @@ class UploadServiceActivity : BaseActivity() {
 
     }
 
-    private fun updateAdapter(){
+    private fun showAlert(message: String?) {
+        val builder: AlertDialog.Builder = AlertDialog.Builder(this)
+            .setTitle("Alert")
+            .setMessage(message)
+            .setPositiveButton("Ok") { dialog, _ -> dialog.dismiss() }
 
-    }
-    private fun getService(serviceID:String){
-        Firebase.firestore.collection("services").document(serviceID).get().addOnSuccessListener {
-            if(it.exists()){
-                val service = it.toObject(Service::class.java)
-
-            }
-        }
+        builder.show()
     }
 
     private fun uploadService(
@@ -131,7 +129,8 @@ class UploadServiceActivity : BaseActivity() {
         price: String,
         category: String,
         subscriptionPlan: String,
-        description: ArrayList<String>
+        description: ArrayList<String>,
+        outerList: HashMap<String, Any>
     ) {
         binding.progressBar.visibility = View.VISIBLE
         val serviceID = UUID.randomUUID().toString()
@@ -143,12 +142,14 @@ class UploadServiceActivity : BaseActivity() {
             "price" to price,
             "description" to description,
             "category" to category,
-            "subscriptionPlan" to subscriptionPlan
+            "subscriptionPlan" to subscriptionPlan,
+            "ExercisePlan" to outerList
         )
         Firebase.firestore.collection("services").document(serviceID).set(coursePlan)
             .addOnSuccessListener {
                 binding.progressBar.visibility = View.GONE
-                Toast.makeText(this@UploadServiceActivity, "Service created.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@UploadServiceActivity, "Service created.", Toast.LENGTH_SHORT)
+                    .show()
                 finish()
             }.addOnFailureListener {
                 binding.progressBar.visibility = View.GONE
@@ -159,6 +160,49 @@ class UploadServiceActivity : BaseActivity() {
 
     private fun setListener() {
         binding.backIV.setOnClickListener { onBackPressed() }
+
+        binding.apply {
+
+            lengthEt.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+                override fun afterTextChanged(s: Editable?) {
+                    workoutLengthList.clear()
+                    val text = s.toString()
+                    if (text.isNotEmpty()) {
+                        try {
+                            val number = text.toInt()
+                            if (number in 1..7) {
+                                repeat(number) {
+                                    workoutLengthList.add(number)
+                                }
+                            }
+                        } catch (e: NumberFormatException) {
+                            e.printStackTrace()
+                        }
+                    }
+                    updateAdapter(workoutLengthList)
+                }
+            })
+        }
     }
 
+    private fun updateAdapter(workoutLengthList: ArrayList<Int>) {
+        binding.apply {
+            serviceWorkoutPlanRv.layoutManager = LinearLayoutManager(this@UploadServiceActivity)
+            serviceWorkoutPlanRv.adapter =
+                ServiceWorkoutPlanAdapter(this@UploadServiceActivity, workoutLengthList){
+                    Log.d("Logger", "updateAdapter: $it")
+                    outerList.putAll(it)
+                    Log.d("Logger", "updateAdapter: outerList $outerList")
+                }
+        }
+    }
 }

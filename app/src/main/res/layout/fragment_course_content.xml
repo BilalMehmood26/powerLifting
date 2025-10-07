@@ -56,16 +56,16 @@
         app:layout_constraintTop_toTopOf="@+id/saveBtn"
         app:tint="@color/black" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/course_content_rv"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/constraintLayout4"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/saveBtn"
-        tools:itemCount="2"
-        tools:listitem="@layout/item_course_content" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/course_content_rv"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/constraintLayout4"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/saveBtn"
+            tools:itemCount="2"
+            tools:listitem="@layout/item_course_content" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout

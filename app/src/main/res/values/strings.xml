@@ -22,8 +22,11 @@
     <string name="write_title">Write title</string>
     <string name="category">Category</string>
     <string name="subscription_plan">Subscription Plan</string>
+    <string name="subscription_plan_with_colon">Subscription Plan:</string>
     <string name="price">Price</string>
+    <string name="price_with_colon">Price:</string>
     <string name="description">Description</string>
+    <string name="description_with_colon">Description:</string>
     <string name="enter_here">Enter Here</string>
     <string name="save_service">Save Service</string>
     <string name="episode_details">Episode Details</string>
@@ -85,6 +88,17 @@
     <string name="choose_language">Choose Language</string>
     <string name="english">English</string>
     <string name="icelandic">Icelandic</string>
+    <string name="about_description">About/Description</string>
+    <string name="length">Length</string>
+    <string name="goals">Goals</string>
+    <string name="days_of_week">Days of Week</string>
+    <string name="done">Done</string>
+    <string name="add_other_exercise_optional">Add other exercise (optional)</string>
+    <string name="service_overview">Service Overview</string>
+    <string name="service_details">Service Details</string>
+    <string name="category_with_colon">"Category: "</string>
+    <string name="workout_plan">Workout Plan</string>
+    <string name="days">Days</string>
 
     <string-array name="dummy_array">
         <item>Basic</item>

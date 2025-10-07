@@ -2,6 +2,7 @@ package com.buzzware.powerliftingacademy.adapters
 
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.buzzware.powerliftingacademy.R
@@ -35,21 +36,36 @@ class TrainingSessionOverviewAdapter(
         val model = list[position]
 
         holder.binding.apply {
-            titleTV.text = model.title
 
-            setsTV.text = model.exerciseDetails.joinToString("\n") { set ->
-                "set: ${set.set}  reps: ${set.reps}  weight: ${set.weight}"
-            }
+            if(Id.isEmpty()){
+                titleTV.text = model.title
+                holder.binding.check1.visibility = View.INVISIBLE
 
-            if (model.status == "complete") {
-                holder.binding.check1.setImageResource(R.drawable.ic_blue_check)
-            }
+                setsTV.text = model.exerciseDetails.joinToString("\n") { set ->
+                    "set: ${set.set}  reps: ${set.reps}  weight: ${set.weight}"
+                }
+            }else{
 
-            holder.binding.check1.setOnClickListener {
-                holder.binding.check1.setImageResource(R.drawable.ic_blue_check)
-                Log.d("LOGGER", "$position")
-                updateStatus(Id, position)
+                titleTV.text = model.title
 
+                setsTV.text = model.exerciseDetails.joinToString("\n") { set ->
+                    "set: ${set.set}  reps: ${set.reps}  weight: ${set.weight}"
+                }
+
+                if (model.status == "complete") {
+                    holder.binding.check1.setImageResource(R.drawable.ic_blue_check)
+                }
+
+
+
+                holder.binding.check1.setOnClickListener {
+                    holder.binding.check1.setImageResource(R.drawable.ic_blue_check)
+                    Log.d("LOGGER", "$position")
+                    if(Id.isNotEmpty()){
+                        updateStatus(Id, position)
+                    }
+
+                }
             }
         }
     }

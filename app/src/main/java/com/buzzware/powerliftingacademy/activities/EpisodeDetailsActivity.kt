@@ -30,9 +30,11 @@ class EpisodeDetailsActivity : BaseActivity() {
             episode?.let {
                 daysTv.text = "${it.time} Days"
                 timeTv.text = "${getString(R.string.total_time)} ${it.time}"
-                caloryBurnTv.text = "${getString(R.string.estimated_burn)} ${it.caloriesBurn} kcal"
+                caloryBurnTv.text = "${getString(R.string.about_description)}: ${it.aboutDescription}"
                 titleTv.text = it.title
                 setsTv.text =  "${getString(R.string.sets)} ${it.sets}\t\t\t${getString(R.string.reps)} ${it.reps}"
+                goalsTv.text =  "${getString(R.string.goals)}: ${it.goals}"
+                lengthTv.text =  "${getString(R.string.length)}: ${it.length} Days a week."
                 initializePlayer(it.videoUri!!)
             }
         }

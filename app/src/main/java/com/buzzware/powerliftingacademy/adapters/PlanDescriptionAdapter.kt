@@ -32,7 +32,7 @@ class PlanDescriptionAdapter(
         val item = list[position]
 
         holder.binding.apply {
-            descriptionTv.text = item.toString()
+            descriptionTv.text = item
         }
     }
 }

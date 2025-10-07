@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.MediaStore
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -20,14 +21,16 @@ import com.buzzware.powerliftingacademy.databinding.FragmentCourseContentBinding
 import com.buzzware.powerliftingacademy.model.WorkoutPlan
 import com.github.dhaval2404.imagepicker.ImagePicker
 
-class CourseContentFragment(val callbackList: (ArrayList<WorkoutPlan.SubWorkOutPlan>) -> Unit) : DialogFragment() {
+class CourseContentFragment(val callbackList: (ArrayList<WorkoutPlan.SubWorkOutPlan>) -> Unit) :
+    DialogFragment() {
 
     private val binding: FragmentCourseContentBinding by lazy {
         FragmentCourseContentBinding.inflate(layoutInflater)
     }
     private lateinit var fragmentContext: Context
 
-    private val episodeList: ArrayList<WorkoutPlan.SubWorkOutPlan> = arrayListOf(WorkoutPlan.SubWorkOutPlan())
+    private val episodeList: ArrayList<WorkoutPlan.SubWorkOutPlan> =
+        arrayListOf(WorkoutPlan.SubWorkOutPlan())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,20 +59,23 @@ class CourseContentFragment(val callbackList: (ArrayList<WorkoutPlan.SubWorkOutP
 
     private fun setAdapter() {
         binding.courseContentRv.layoutManager = LinearLayoutManager(fragmentContext)
-        binding.courseContentRv.adapter =
-            EpisodeAdapter(fragmentContext, episodeList, deleteItem = { index ->
-                if (index >= 0 && index < episodeList.size) {
-                    episodeList.removeAt(index)
-                    binding.courseContentRv.adapter?.notifyItemRemoved(index)
-                    binding.courseContentRv.adapter?.notifyItemRangeChanged(index, episodeList.size)
-                }
-            }, onVideoPickRequested = { position ->
-                selectedVideoPosition = position
-                val intent = Intent(Intent.ACTION_PICK, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
-                intent.type = "video/*"
-                videoPickerLauncher.launch(intent)
+       val adapter = EpisodeAdapter(episodeList, deleteItem = { index ->
+            if (index >= 0 && index < episodeList.size) {
+                episodeList.removeAt(index)
+                binding.courseContentRv.adapter?.notifyItemRemoved(index)
+                binding.courseContentRv.adapter?.notifyItemRangeChanged(index, episodeList.size)
+            }
+        }, onVideoPickRequested = { position ->
+            selectedVideoPosition = position
+            val intent = Intent(Intent.ACTION_PICK, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
+            intent.type = "video/*"
+            videoPickerLauncher.launch(intent)
+        }, selectedList = {
+            Log.d("CallBack", "setAdapter: $it")
+        })
 
-            })
+        binding.courseContentRv.adapter = adapter
+
     }
 
     private var selectedVideoPosition = -1

@@ -82,6 +82,11 @@
     <string name="members_in_group">Meðlimir í hópi</string>
     <string name="send">Senda</string>
     <string name="language">Tungumál</string>
+    <string name="about_description">Um/Lýsing</string>
+    <string name="choose_language">Veldu tungumál</string>
+    <string name="length">Lengd</string>
+    <string name="goals">Markmið</string>
+    <string name="days_of_week">Dagar vikunnar</string>
 
     <string-array name="dummy_array">
         <item>Grunnur</item>

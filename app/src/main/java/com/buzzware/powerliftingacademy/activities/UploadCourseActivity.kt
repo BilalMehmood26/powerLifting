@@ -4,10 +4,12 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import com.bumptech.glide.Glide
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadCourseBinding
 import com.buzzware.powerliftingacademy.fragments.CourseContentFragment
@@ -108,7 +110,7 @@ class UploadCourseActivity : BaseActivity() {
     ) {
         binding.progressBar.visibility = View.VISIBLE
         val courseID = UUID.randomUUID().toString()
-
+        var listCount = episodeList.size
         if (imageURI != null) {
             val storage = FirebaseStorage.getInstance().reference.child("coursePlan/$courseID.jpg")
             val uploadTask = storage.putFile(imageURI)
@@ -130,17 +132,20 @@ class UploadCourseActivity : BaseActivity() {
                                 val episodeID = UUID.randomUUID().toString()
                                 val episodeStorage =
                                     FirebaseStorage.getInstance().reference.child("episodePlan/$episodeID.jpg")
-                                val uploadEpisode = episodeStorage.putFile(imageURI)
+                                val uploadEpisode =
+                                    episodeStorage.putFile(episode.videoUri!!.toUri())
                                 uploadEpisode.addOnSuccessListener {
                                     episodeStorage.downloadUrl.addOnSuccessListener {
                                         val episodePlan = hashMapOf(
                                             "episodeID" to episodeID,
                                             "title" to episode.title,
                                             "time" to episode.time,
-                                            "caloriesBurn" to episode.caloriesBurn,
+                                            "aboutDescription" to episode.aboutDescription,
                                             "duration" to episode.duration,
                                             "sets" to episode.sets,
                                             "reps" to episode.reps,
+                                            "length" to episode.length,
+                                            "goals" to episode.goals,
                                             "videoUri" to it.toString(),
                                         )
 
@@ -148,8 +153,16 @@ class UploadCourseActivity : BaseActivity() {
                                             .collection("Episode").document(episodeID)
                                             .set(episodePlan).addOnSuccessListener {
                                                 Log.d("Episode", "uploadCourse: $episode")
-                                                createCourseChat(courseID,title,UserSession.user.userId.toString())
-                                                binding.progressBar.visibility = View.GONE
+                                                createCourseChat(
+                                                    courseID,
+                                                    title,
+                                                    UserSession.user.userId.toString()
+                                                )
+                                                listCount--
+                                                if (listCount == 0) {
+                                                    binding.progressBar.visibility = View.GONE
+                                                    finish()
+                                                }
                                             }.addOnFailureListener {
                                                 binding.progressBar.visibility = View.GONE
                                                 Toast.makeText(
@@ -161,8 +174,6 @@ class UploadCourseActivity : BaseActivity() {
                                     }
                                 }
                             }
-
-                            finish()
                         }.addOnFailureListener {
                             binding.progressBar.visibility = View.GONE
                             Toast.makeText(this, "${it.message}", Toast.LENGTH_SHORT)
