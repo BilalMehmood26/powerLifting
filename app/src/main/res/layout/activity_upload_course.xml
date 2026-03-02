@@ -96,7 +96,7 @@
                 android:paddingVertical="@dimen/_11sdp"
                 android:background="@drawable/rounded_edittext_bordered"
                 android:gravity="center_vertical"
-                android:hint="Select"
+                android:hint="@string/select"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:fontFamily="@font/helvetica_neue_light"
                 android:textColor="@color/black"

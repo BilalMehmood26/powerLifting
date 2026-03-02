@@ -28,13 +28,13 @@ class EpisodeDetailsActivity : BaseActivity() {
         binding.apply {
             val episode = intent.getParcelableExtra<WorkoutPlan.SubWorkOutPlan>("item")
             episode?.let {
-                daysTv.text = "${it.time} Days"
+                daysTv.text = "${it.time} ${getString(R.string.days)}"
                 timeTv.text = "${getString(R.string.total_time)} ${it.time}"
                 caloryBurnTv.text = "${getString(R.string.about_description)}: ${it.aboutDescription}"
                 titleTv.text = it.title
                 setsTv.text =  "${getString(R.string.sets)} ${it.sets}\t\t\t${getString(R.string.reps)} ${it.reps}"
                 goalsTv.text =  "${getString(R.string.goals)}: ${it.goals}"
-                lengthTv.text =  "${getString(R.string.length)}: ${it.length} Days a week."
+                lengthTv.text =  "${getString(R.string.length)}: ${it.length} ${getString(R.string.days_a_week)}"
                 initializePlayer(it.videoUri!!)
             }
         }

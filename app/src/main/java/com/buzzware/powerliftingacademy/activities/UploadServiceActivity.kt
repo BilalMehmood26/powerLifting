@@ -8,6 +8,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.adapters.DescriptionAdapter
 import com.buzzware.powerliftingacademy.adapters.ServiceWorkoutPlanAdapter
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadServiceBinding
@@ -23,13 +24,13 @@ class UploadServiceActivity : BaseActivity() {
         ActivityUploadServiceBinding.inflate(layoutInflater)
     }
 
-    private var categoryList: ArrayList<String> = arrayListOf("Starter", "Intermediate", "Expert")
-    private var subscriptionPlanList: ArrayList<String> = arrayListOf("Monthly", "Annually")
+    private var categoryList: ArrayList<String> = arrayListOf()
+    private var subscriptionPlanList: ArrayList<String> = arrayListOf()
     private val descriptionList: ArrayList<String> = arrayListOf()
     private lateinit var descriptionAdapter: DescriptionAdapter
     private var category = ""
     private var subscriptionPlan = ""
-    private var outerList : HashMap<String, Any> = hashMapOf()
+    private var outerList: HashMap<String, Any> = hashMapOf()
 
     private val workoutLengthList = ArrayList<Int>()
 
@@ -38,6 +39,15 @@ class UploadServiceActivity : BaseActivity() {
         setContentView(binding.root)
         setListener()
 
+        subscriptionPlanList  = arrayListOf(
+        getString(R.string.monthly),
+        getString(R.string.annually)
+        )
+        categoryList  = arrayListOf(
+            getString(R.string.starter),
+            getString(R.string.intermediate),
+            getString(R.string.expert)
+        )
         descriptionList.add("")
         binding.apply {
             descriptionRv.apply {
@@ -169,7 +179,8 @@ class UploadServiceActivity : BaseActivity() {
                     start: Int,
                     count: Int,
                     after: Int
-                ) {}
+                ) {
+                }
 
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
@@ -198,7 +209,7 @@ class UploadServiceActivity : BaseActivity() {
         binding.apply {
             serviceWorkoutPlanRv.layoutManager = LinearLayoutManager(this@UploadServiceActivity)
             serviceWorkoutPlanRv.adapter =
-                ServiceWorkoutPlanAdapter(this@UploadServiceActivity, workoutLengthList){
+                ServiceWorkoutPlanAdapter(this@UploadServiceActivity, workoutLengthList) {
                     Log.d("Logger", "updateAdapter: $it")
                     outerList.putAll(it)
                     Log.d("Logger", "updateAdapter: outerList $outerList")

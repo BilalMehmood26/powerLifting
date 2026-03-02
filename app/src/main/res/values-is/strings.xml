@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Powerlifting Academy</string>
+    <string name="app_name">Kraftlyftingaskólinn</string>
     <string name="don_t_have_an_account_register">Áttu ekki aðgang? <u>Nýskrá</u></string>
     <string name="already_have_an_account_log_in">Ertu þegar með aðgang? <font color="#002085"><u>Skrá inn</u></font></string>
     <string name="hello_blank_fragment">Halló tómt brot</string>
@@ -68,7 +68,7 @@
     <string name="my_courses">Námskeiðin mín</string>
     <string name="search_course_by_name">Leita að námskeiði eftir nafni</string>
     <string name="no_course_found">Ekkert námskeið fannst</string>
-    <string name="welcome_to">Velkomin í</string>
+    <string name="welcome_to">Velkomin/nn</string>
     <string name="schedule_on">Áætlað á</string>
     <string name="no_training_session_found">Engin æfing fannst</string>
     <string name="profile">Prófíll</string>
@@ -87,6 +87,31 @@
     <string name="length">Lengd</string>
     <string name="goals">Markmið</string>
     <string name="days_of_week">Dagar vikunnar</string>
+    <string name="done">Lokið</string>
+    <string name="add_other_exercise_optional">Bæta við annarri æfingu (valfrjálst)</string>
+    <string name="service_overview">Yfirlit þjónustu</string>
+    <string name="service_details">Upplýsingar um þjónustu</string>
+    <string name="category_with_colon">Flokkur:</string>
+    <string name="workout_plan">Æfingaáætlun</string>
+    <string name="days">Dagar</string>
+    <string name="english">Enska</string>
+    <string name="icelandic">Íslenska</string>
+    <string name="subscription_plan_with_colon">Áskriftaráætlun:</string>
+    <string name="price_with_colon">Verð:</string>
+    <string name="starter">Byrjandi</string>
+    <string name="basic">Grunnstig</string>
+    <string name="intermediate">Miðstig</string>
+    <string name="expert">Sérfræðingur</string>
+    <string name="description_with_colon">Lýsing:</string>
+    <string name="monthly">Mánaðarlega</string>
+    <string name="days_a_week">Dagar í viku.</string>
+    <string name="annually">Árlega</string>
+    <string name="select_exercise">Velja æfingu</string>
+    <string name="weight">Þyngd</string>
+    <string name="day">Dagur:</string>
+    <string name="view_all">Sjá meira</string>
+    <string name="select">Velja</string>
+    <string name="no_chat_found">Engin spjall fundust</string>
 
     <string-array name="dummy_array">
         <item>Grunnur</item>

@@ -25,7 +25,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="Powerlifting Academy"
+                android:text="@string/app_name"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_14sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -123,8 +123,7 @@
                     android:layout_height="@dimen/_15sdp"
                     android:layout_weight="0.3"
                     android:padding="@dimen/_2sdp"
-                    android:src="@drawable/ic_back_arrow"
-                    android:text="Prev" />
+                    android:src="@drawable/ic_back_arrow" />
 
                 <TextView
                     android:id="@+id/monthYearTV"
@@ -271,7 +270,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/helvetica_neue_regular"
             android:gravity="center"
-            android:text="View All"
+            android:text="@string/view_all"
             android:textColor="@color/main_blue"
             android:visibility="invisible"
             android:textSize="@dimen/_10sdp"

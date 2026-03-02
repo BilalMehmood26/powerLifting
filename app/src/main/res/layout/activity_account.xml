@@ -109,7 +109,7 @@
                 android:background="@android:color/transparent"
                 android:fontFamily="@font/helvetica_neue_regular"
                 android:gravity="center"
-                android:text="First Name"
+                android:text="@string/first_name"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintBottom_toBottomOf="parent"

@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import com.bumptech.glide.Glide
+import com.buzzware.powerliftingacademy.R
 import com.buzzware.powerliftingacademy.databinding.ActivityUploadCourseBinding
 import com.buzzware.powerliftingacademy.fragments.CourseContentFragment
 import com.buzzware.powerliftingacademy.model.WorkoutPlan
@@ -28,13 +29,19 @@ class UploadCourseActivity : BaseActivity() {
     }
 
     private var imageURI: Uri? = null
-    private var categoryList: ArrayList<String> = arrayListOf("Basic", "Intermediate", "Expert")
+    private var categoryList: ArrayList<String> = arrayListOf()
     private var episodeList: ArrayList<WorkoutPlan.SubWorkOutPlan> = arrayListOf()
     private var category = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+
+        categoryList = arrayListOf(
+            getString(R.string.basic),
+            getString(R.string.intermediate),
+            getString(R.string.expert)
+        )
 
         setListener()
 

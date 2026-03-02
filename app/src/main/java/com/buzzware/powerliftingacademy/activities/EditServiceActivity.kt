@@ -26,8 +26,9 @@ class EditServiceActivity : BaseActivity() {
         ActivityEditServiceBinding.inflate(layoutInflater)
     }
 
-    private var categoryList: ArrayList<String> = arrayListOf("Starter", "Intermediate", "Expert")
-    private var subscriptionPlanList: ArrayList<String> = arrayListOf("Monthly", "Annually")
+    private var categoryList: ArrayList<String> = arrayListOf()
+    private var subscriptionPlanList: ArrayList<String> =
+        arrayListOf(getString(R.string.monthly), getString(R.string.annually))
     private val descriptionList: ArrayList<String> = arrayListOf()
     private lateinit var descriptionAdapter: DescriptionAdapter
     private var category = ""
@@ -38,6 +39,11 @@ class EditServiceActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
+        categoryList = arrayListOf(
+            getString(R.string.starter),
+            getString(R.string.intermediate),
+            getString(R.string.expert)
+        )
         serviceID = intent.getStringExtra("serviceId") ?: ""
         setListener()
 
@@ -159,7 +165,8 @@ class EditServiceActivity : BaseActivity() {
             "category" to category,
             "subscriptionPlan" to subscriptionPlan
         )
-        Firebase.firestore.collection("services").document(serviceID).update(coursePlan as Map<String, Any>)
+        Firebase.firestore.collection("services").document(serviceID)
+            .update(coursePlan as Map<String, Any>)
             .addOnSuccessListener {
                 binding.progressBar.visibility = View.GONE
                 Toast.makeText(this@EditServiceActivity, "Service updated.", Toast.LENGTH_SHORT)

@@ -85,7 +85,7 @@
             android:backgroundTint="@color/white"
             android:fontFamily="@font/helvetica_neue_regular"
             android:paddingVertical="@dimen/_12sdp"
-            android:text="Upload Episodes"
+            android:text="@string/upload_episodes"
             android:textColor="@color/black"
             android:textSize="@dimen/_13sdp"
             app:cornerRadius="@dimen/_15sdp"

@@ -74,7 +74,7 @@
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_5sdp"
                 android:src="@drawable/ic_selector"
-                android:visibility="invisible"
+                android:visibility="visible"
                 android:adjustViewBounds="true"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

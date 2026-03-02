@@ -18,7 +18,7 @@
         android:layout_weight="1"
         android:inputType="number"
         android:background="@drawable/rounded_edittext_bordered"
-        android:hint="Sets"
+        android:hint="@string/sets"
         android:paddingHorizontal="@dimen/_10sdp"
         android:paddingVertical="@dimen/_8sdp"
         android:textSize="@dimen/_10sdp" />
@@ -31,7 +31,7 @@
         android:layout_weight="1"
         android:inputType="number"
         android:background="@drawable/rounded_edittext_bordered"
-        android:hint="Reps"
+        android:hint="@string/reps"
         android:paddingHorizontal="@dimen/_10sdp"
         android:paddingVertical="@dimen/_8sdp"
         android:textSize="@dimen/_10sdp" />
@@ -44,7 +44,7 @@
         android:layout_weight="1"
         android:inputType="number"
         android:background="@drawable/rounded_edittext_bordered"
-        android:hint="Weight"
+        android:hint="@string/weight"
         android:paddingHorizontal="@dimen/_10sdp"
         android:paddingVertical="@dimen/_8sdp"
         android:textSize="@dimen/_10sdp" />

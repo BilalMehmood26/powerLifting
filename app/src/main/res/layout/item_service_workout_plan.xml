@@ -10,7 +10,7 @@
         android:id="@+id/day_of_workout_tv"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Day:"
+        android:text="@string/day"
         android:textColor="@color/black"
         android:layout_marginTop="@dimen/_5sdp"
         android:textSize="@dimen/_16sdp"
